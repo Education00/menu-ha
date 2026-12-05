@@ -1,0 +1,883 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="description" content="Xem demo game iOS và tra giá từng game, từng gói trên Tạp Hóa ID hoặc App Store.">
+    <meta name="theme-color" content="#0b0b0b">
+    <title>Game iOS · Minecraft, Red Dead và Grand Theft Auto</title>
+    <link rel="icon" href="assets/ios-games/minecraft-icon.webp">
+    <link rel="stylesheet" href="site.css">
+    <link rel="stylesheet" href="hero.css">
+    <link rel="stylesheet" href="lower.css">
+    <link rel="stylesheet" href="bundles.css">
+    <script defer src="game-data.js"></script>
+    <script defer src="library.js"></script>
+    <script defer src="bundles.js"></script>
+    <script defer src="english.js"></script>
+    <script defer src="search.js"></script>
+    <script defer src="nav.js"></script>
+    <script defer src="shop-demos.js"></script>
+    <script defer src="hero.js"></script>
+    <script defer src="lower.js"></script>
+    <script defer src="language.js"></script>
+  </head>
+  <body>
+    <a href="#main" class="skip">Đến nội dung chính</a>
+    <svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
+      <symbol viewBox="0 0 24 24" id="search-icon">
+        <circle cx="10" cy="10" r="6.8"></circle>
+        <path d="m15.1 15.1 6 6"></path>
+      </symbol>
+      <symbol viewBox="0 0 24 24" id="account-icon">
+        <circle cx="12" cy="8" r="4"></circle>
+        <path d="M3.5 21c0-4.6 3.9-7.3 8.5-7.3s8.5 2.7 8.5 7.3z"></path>
+      </symbol>
+      <symbol viewBox="0 0 16 16" id="external-icon">
+        <path d="M8 3h5v5M12.5 3.5l-7 7M5.5 4H3v9h9v-2.5"></path>
+      </symbol>
+      <symbol viewBox="0 0 16 16" id="chevron-icon">
+        <path d="m3 6 5 5 5-5"></path>
+      </symbol>
+      <symbol viewBox="0 0 24 24" id="globe-icon">
+        <circle cx="12" cy="12" r="10"></circle>
+        <ellipse cx="12" cy="12" rx="4.4" ry="10"></ellipse>
+        <path d="M2 12h20"></path>
+      </symbol>
+      <symbol viewBox="0 0 24 24" id="arrow-icon">
+        <path d="M3 12h17m-7-8 8 8-8 8"></path>
+      </symbol>
+    </svg>
+    <header class="site-nav">
+      <div class="nav-bar">
+        <button class="nav-burger" aria-label="Mở menu" data-panel="mobile-menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+        <a href="#main" class="brand ios-brand" aria-label="ha – Trang chủ">ha</a>
+        <nav class="desktop-links" aria-label="Điều hướng chính">
+          <button data-panel="games-menu" aria-expanded="false">Trò chơi <svg aria-hidden="true">
+              <use href="#chevron-icon"></use>
+            </svg>
+          </button>
+          <a class="" href="#picks">Nổi bật</a>
+          <a class="" href="#video-minecraft">Video</a>
+          <a class="" href="#library">Thư viện iOS</a>
+          <a href="#catalog">Tất cả</a>
+          <a class="" href="#support">Hỗ trợ</a>
+        </nav>
+        <div class="nav-actions">
+          <a class="launcher" href="#catalog">Khám phá game</a>
+          <button class="icon-btn search-toggle" data-panel="search-menu" aria-expanded="false" aria-label="Tìm trò chơi">
+            <svg aria-hidden="true">
+              <use href="#search-icon"></use>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <section id="games-menu" class="nav-panel" aria-label="Trò chơi" hidden>
+        <div class="games-top">
+          <h2>Trò chơi nổi bật</h2>
+          <a class="" href="#catalog">Xem toàn bộ</a>
+        </div>
+        <div class="game-covers">
+          <a href="#video-minecraft">
+            <img class="" loading="lazy" decoding="async" src="assets/ios-games/minecraft-icon.webp" alt="Minecraft">
+          </a>
+          <a href="#video-red-dead-redemption">
+            <img class="" loading="lazy" decoding="async" src="assets/ios-games/red-dead-redemption-icon.webp" alt="Red Dead Redemption">
+          </a>
+          <a href="#video-san-andreas">
+            <img class="" loading="lazy" decoding="async" src="assets/ios-games/gta-san-andreas-definitive-icon.webp" alt="GTA: San Andreas – Definitive Edition">
+          </a>
+          <a href="#video-gta-vice-city-definitive">
+            <img class="" loading="lazy" decoding="async" src="assets/ios-games/gta-vice-city-definitive-icon.webp" alt="GTA: Vice City – Definitive Edition">
+          </a>
+          <a href="#video-gta-iii-definitive">
+            <img class="" loading="lazy" decoding="async" src="assets/ios-games/gta-iii-definitive-icon.webp" alt="GTA III – Definitive Edition">
+          </a>
+        </div>
+      </section>
+      <section id="search-menu" class="nav-panel" aria-label="Tìm trò chơi" hidden>
+        <form class="search-form" role="search" action="#catalog">
+          <div class="search-box">
+            <svg aria-hidden="true">
+              <use href="#search-icon"></use>
+            </svg>
+            <input type="search" name="q" placeholder="Tìm game hoặc ứng dụng" aria-label="Tìm game hoặc ứng dụng" autocomplete="off" aria-controls="search-results">
+            <button type="submit">Tìm</button>
+          </div>
+          <ul id="search-results" aria-label="Gợi ý tìm kiếm" hidden></ul>
+          <p class="search-empty" role="status" hidden>Không tìm thấy kết quả</p>
+        </form>
+      </section>
+      <nav id="mobile-menu" class="nav-panel mobile-menu" aria-label="Điều hướng di động" hidden></nav>
+    </header>
+    <main id="main">
+      <div class="rg-backdrop" aria-hidden="true"></div>
+      <section class="rg-hero" aria-label="Trò chơi nổi bật" aria-roledescription="carousel" tabindex="0">
+        <div class="rg-hero-track">
+          <article class="rg-slide is-current" data-top="#82AFDD" data-bottom="#203725" style="--rg-accent:#B8E887" aria-label="1 / 4">
+            <picture class="rg-slide-art">
+              <img src="assets/ios-hero/minecraft.webp" alt="" fetchpriority="high" draggable="false">
+            </picture>
+            <div class="rg-slide-info">
+              <img src="assets/ios-media/minecraft-logo.svg" class="rg-slide-logo" alt="Minecraft" draggable="false">
+              <div class="rg-slide-title">
+                <p>Mojang · iOS</p>
+                <h2>Xây thế giới của bạn</h2>
+              </div>
+              <div class="rg-slide-links">
+                <a class="" href="#video-minecraft">Xem video</a>
+                <a class="" href="https://apps.apple.com/us/app/minecraft-play-with-friends/id479516143">App Store Mỹ</a>
+              </div>
+            </div>
+          </article>
+          <article class="rg-slide" inert aria-hidden="true" data-top="#AC2227" data-bottom="#300B10" style="--rg-accent:#F3AAA1" aria-label="2 / 4">
+            <picture class="rg-slide-art">
+              <img src="assets/ios-hero/red-dead.webp" alt="" loading="lazy" draggable="false">
+            </picture>
+            <div class="rg-slide-info">
+              <img src="assets/ios-media/red-dead-redemption-logo.png" class="rg-slide-logo" alt="Red Dead Redemption" draggable="false">
+              <div class="rg-slide-title">
+                <p>Rockstar Games · iOS</p>
+                <h2>Trở lại miền Viễn Tây</h2>
+              </div>
+              <div class="rg-slide-links">
+                <a class="" href="#video-red-dead-redemption">Xem video</a>
+                <a class="" href="https://apps.apple.com/vn/app/red-dead-redemption/id6746390893">App Store VN</a>
+              </div>
+            </div>
+          </article>
+          <article class="rg-slide" inert aria-hidden="true" data-top="#A7BA83" data-bottom="#263227" style="--rg-accent:#D1DEA7" aria-label="3 / 4">
+            <picture class="rg-slide-art">
+              <img src="assets/ios-hero/san-andreas.webp" alt="" loading="lazy" draggable="false">
+            </picture>
+            <div class="rg-slide-info">
+              <img src="assets/ios-media/san-andreas-logo.png" class="rg-slide-logo" alt="GTA: San Andreas – Definitive Edition" draggable="false">
+              <div class="rg-slide-title">
+                <p>Rockstar Games · iOS</p>
+                <h2>Về lại Los Santos</h2>
+              </div>
+              <div class="rg-slide-links">
+                <a class="" href="#video-san-andreas">Xem video</a>
+                <a class="" href="https://apps.apple.com/vn/app/gta-san-andreas-definitive/id6468845068">App Store VN</a>
+              </div>
+            </div>
+          </article>
+          <article class="rg-slide" inert aria-hidden="true" data-top="#18859A" data-bottom="#152D41" style="--rg-accent:#FFC5DE" aria-label="4 / 4">
+            <picture class="rg-slide-art">
+              <img src="assets/ios-hero/vice-city.webp" alt="" loading="lazy" draggable="false">
+            </picture>
+            <div class="rg-slide-info">
+              <img src="assets/ios-hero/vice-city-wordmark.webp" class="rg-slide-logo" alt="GTA: Vice City – Definitive Edition" draggable="false">
+              <div class="rg-slide-title">
+                <p>Rockstar Games · iOS</p>
+                <h2>Vice City, 1986</h2>
+              </div>
+              <div class="rg-slide-links">
+                <a class="" href="#video-gta-vice-city-definitive">Xem video</a>
+                <a class="" href="https://apps.apple.com/vn/app/gta-vice-city-definitive/id6468845173">App Store VN</a>
+              </div>
+            </div>
+          </article>
+        </div>
+        <div class="rg-slide-controls">
+          <button type="button" class="rg-slide-toggle" aria-label="Tạm dừng trình chiếu">
+            <span aria-hidden="true"></span>
+          </button>
+          <div class="rg-slide-dots">
+            <button type="button" aria-label="Minecraft" aria-current="true">
+              <span>
+                <i></i>
+              </span>
+            </button>
+            <button type="button" aria-label="Red Dead Redemption" aria-current="false">
+              <span>
+                <i></i>
+              </span>
+            </button>
+            <button type="button" aria-label="GTA: San Andreas – Definitive Edition" aria-current="false">
+              <span>
+                <i></i>
+              </span>
+            </button>
+            <button type="button" aria-label="GTA: Vice City – Definitive Edition" aria-current="false">
+              <span>
+                <i></i>
+              </span>
+            </button>
+          </div>
+        </div>
+      </section>
+      <div id="lower">
+        <div class="lc-news-surface">
+          <section class="lc-inner lc-news" id="picks" aria-label="Game nổi bật">
+            <a class="lc-story lc-story-0" href="#video-minecraft">
+              <img class="" loading="lazy" decoding="async" src="assets/ios-hero/minecraft.webp" alt="">
+              <div class="lc-story-copy">
+                <span>Mojang · iOS</span>
+                <h3>Minecraft</h3>
+                <small class="story-price"></small>
+              </div>
+            </a>
+            <div class="lc-stories">
+              <a class="lc-story lc-story-1" href="#video-red-dead-redemption">
+                <img class="" loading="lazy" decoding="async" src="assets/ios-hero/red-dead.webp" alt="">
+                <div class="lc-story-copy">
+                  <span>Rockstar Games · iOS</span>
+                  <h3>Red Dead Redemption</h3>
+                  <small class="story-price"></small>
+                </div>
+              </a>
+              <a class="lc-story lc-story-2" href="#video-san-andreas">
+                <img class="" loading="lazy" decoding="async" src="assets/ios-hero/san-andreas.webp" alt="">
+                <div class="lc-story-copy">
+                  <span>Rockstar Games · iOS</span>
+                  <h3>GTA: San Andreas – Definitive Edition</h3>
+                  <small class="story-price"></small>
+                </div>
+              </a>
+              <a class="lc-story lc-story-3" href="#video-gta-vice-city-definitive">
+                <img class="" loading="lazy" decoding="async" src="assets/ios-hero/vice-city.webp" alt="">
+                <div class="lc-story-copy">
+                  <span>Rockstar Games · iOS</span>
+                  <h3>GTA: Vice City – Definitive Edition</h3>
+                  <small class="story-price"></small>
+                </div>
+              </a>
+              <a class="lc-story lc-story-4" href="#video-gta-chinatown-wars">
+                <img class="" loading="lazy" decoding="async" src="assets/ios-games/gta-chinatown-wars-screen-1.webp" alt="">
+                <div class="lc-story-copy">
+                  <span>Rockstar Games · iOS</span>
+                  <h3>GTA: Chinatown Wars</h3>
+                  <small class="story-price"></small>
+                </div>
+              </a>
+            </div>
+          </section>
+        </div>
+        <section class="lc-feature" id="video-minecraft" aria-label="Minecraft">
+          <div class="lc-feature-stage">
+            <div class="lc-feature-track">
+              <div class="lc-feature-media">
+                <div class="lc-feature-footage">
+                  <picture>
+                    <source media="(max-width:767px)" srcset="assets/ios-media/minecraft-square.webp">
+                      <img loading="lazy" decoding="async" src="assets/ios-media/minecraft-wide.webp" alt="">
+                    </source>
+                  </picture>
+                  <video muted playsinline loop preload="auto" aria-label="Video Minecraft" data-wide="assets/ios-media/minecraft-wide.mp4" data-square="assets/ios-media/minecraft-square.mp4" data-mobile-stream="assets/ios-media/minecraft-square/stream.m3u8"></video>
+                </div>
+                <button class="lc-toggle lc-clip-toggle" type="button" aria-label="Phát video nền">
+                  <span aria-hidden="true"></span>
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="lc-inner lc-feature-info">
+            <img class="lc-brand" loading="lazy" decoding="async" src="assets/ios-media/minecraft-logo.svg" alt="Minecraft">
+            <div>
+              <div class="lc-crumbs">
+                <a class="" href="#catalog">Game iOS</a>
+                <span>/</span>Minecraft</div>
+              <p>Tự tay dựng căn nhà đầu tiên, đào sâu tìm kim cương hoặc cùng bạn bè khám phá một thế giới được tạo từ những khối vuông.</p>
+              <div class="lc-actions game-actions"></div>
+            </div>
+          </div>
+          <div class="lc-inner lc-deck">
+            <h2>Xem trước</h2>
+            <div class="lc-cards">
+              <a href="assets/ios-games/minecraft-screen-1.webp" class="lc-card gallery-card" data-photo aria-label="Phóng to ảnh Khám phá thế giới">
+                <img class="lc-card-art" loading="lazy" decoding="async" src="assets/ios-games/minecraft-screen-1.webp" alt="Khám phá thế giới">
+                <span>Khám phá thế giới</span>
+              </a>
+              <a href="assets/ios-games/minecraft-screen-2.webp" class="lc-card gallery-card" data-photo aria-label="Phóng to ảnh Xây dựng công trình">
+                <img class="lc-card-art" loading="lazy" decoding="async" src="assets/ios-games/minecraft-screen-2.webp" alt="Xây dựng công trình">
+                <span>Xây dựng công trình</span>
+              </a>
+              <a href="assets/ios-games/minecraft-screen-3.webp" class="lc-card gallery-card" data-photo aria-label="Phóng to ảnh Sinh tồn về đêm">
+                <img class="lc-card-art" loading="lazy" decoding="async" src="assets/ios-games/minecraft-screen-3.webp" alt="Sinh tồn về đêm">
+                <span>Sinh tồn về đêm</span>
+              </a>
+              <a href="assets/ios-games/minecraft-screen-4.webp" class="lc-card gallery-card" data-photo aria-label="Phóng to ảnh Chơi cùng bạn bè">
+                <img class="lc-card-art" loading="lazy" decoding="async" src="assets/ios-games/minecraft-screen-4.webp" alt="Chơi cùng bạn bè">
+                <span>Chơi cùng bạn bè</span>
+              </a>
+            </div>
+          </div>
+        </section>
+        <section class="lc-feature" id="video-red-dead-redemption" aria-label="Red Dead Redemption">
+          <div class="lc-feature-stage">
+            <div class="lc-feature-track">
+              <div class="lc-feature-media">
+                <div class="lc-feature-footage">
+                  <picture>
+                    <source media="(max-width:767px)" srcset="assets/ios-media/red-dead-redemption-square.webp">
+                      <img loading="lazy" decoding="async" src="assets/ios-media/red-dead-redemption-wide.webp" alt="">
+                    </source>
+                  </picture>
+                  <video muted playsinline loop preload="auto" aria-label="Video Red Dead Redemption" data-wide="assets/ios-media/red-dead-redemption-wide.mp4" data-square="assets/ios-media/red-dead-redemption-square.mp4" data-mobile-stream="assets/ios-media/red-dead-redemption-square/stream.m3u8"></video>
+                </div>
+                <button class="lc-toggle lc-clip-toggle" type="button" aria-label="Phát video nền">
+                  <span aria-hidden="true"></span>
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="lc-inner lc-feature-info">
+            <img class="lc-brand" loading="lazy" decoding="async" src="assets/ios-media/red-dead-redemption-logo.png" alt="Red Dead Redemption">
+            <div>
+              <div class="lc-crumbs">
+                <a class="" href="#catalog">Game iOS</a>
+                <span>/</span>Red Dead Redemption</div>
+              <p>Theo chân John Marston qua miền Tây nước Mỹ và Mexico. Bản iOS có cả chiến dịch Red Dead Redemption và phần chơi Undead Nightmare.</p>
+              <div class="lc-actions game-actions"></div>
+            </div>
+          </div>
+          <div class="lc-inner lc-deck">
+            <h2>Xem trước</h2>
+            <div class="lc-cards">
+              <a href="assets/ios-games/red-dead-redemption-screen-1.webp" class="lc-card gallery-card" data-photo aria-label="Phóng to ảnh Thị trấn miền Tây">
+                <img class="lc-card-art" loading="lazy" decoding="async" src="assets/ios-games/red-dead-redemption-screen-1.webp" alt="Thị trấn miền Tây">
+                <span>Thị trấn miền Tây</span>
+              </a>
+              <a href="assets/ios-games/red-dead-redemption-screen-2.webp" class="lc-card gallery-card" data-photo aria-label="Phóng to ảnh Đồng hành cùng chiến mã">
+                <img class="lc-card-art" loading="lazy" decoding="async" src="assets/ios-games/red-dead-redemption-screen-2.webp" alt="Đồng hành cùng chiến mã">
+                <span>Đồng hành cùng chiến mã</span>
+              </a>
+              <a href="assets/ios-games/red-dead-redemption-screen-3.webp" class="lc-card gallery-card" data-photo aria-label="Phóng to ảnh Băng qua hoang mạc">
+                <img class="lc-card-art" loading="lazy" decoding="async" src="assets/ios-games/red-dead-redemption-screen-3.webp" alt="Băng qua hoang mạc">
+                <span>Băng qua hoang mạc</span>
+              </a>
+              <a href="assets/ios-games/red-dead-redemption-screen-4.webp" class="lc-card gallery-card" data-photo aria-label="Phóng to ảnh Ánh chiều miền Tây">
+                <img class="lc-card-art" loading="lazy" decoding="async" src="assets/ios-games/red-dead-redemption-screen-4.webp" alt="Ánh chiều miền Tây">
+                <span>Ánh chiều miền Tây</span>
+              </a>
+            </div>
+          </div>
+        </section>
+        <section class="lc-feature" id="video-gta-vice-city" aria-label="Grand Theft Auto: Vice City · Bản gốc">
+          <div class="lc-feature-stage" id="gta-editions">
+            <div class="lc-feature-track">
+              <div class="lc-feature-media">
+                <div class="lc-feature-footage">
+                  <picture>
+                    <source media="(max-width:767px)" srcset="assets/ios-media/gta-vice-city-square.webp">
+                      <img loading="lazy" decoding="async" src="assets/ios-media/gta-vice-city-wide.webp" alt="">
+                    </source>
+                  </picture>
+                  <video muted playsinline loop preload="auto" aria-label="Video Grand Theft Auto: Vice City · Bản gốc" data-wide="assets/ios-media/gta-vice-city-wide.mp4" data-square="assets/ios-media/gta-vice-city-square.mp4" data-mobile-stream="assets/ios-media/gta-vice-city-square/stream.m3u8"></video>
+                </div>
+                <button class="lc-toggle lc-clip-toggle" type="button" aria-label="Phát video nền">
+                  <span aria-hidden="true"></span>
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="lc-inner lc-feature-info">
+            <img class="lc-brand" loading="lazy" decoding="async" src="assets/ios-media/gta-vice-city-logo.webp" alt="Grand Theft Auto: Vice City · Bản gốc">
+            <div>
+              <div class="lc-crumbs">
+                <a class="" href="#catalog">Game iOS</a>
+                <span>/</span>Grand Theft Auto: Vice City · Bản gốc</div>
+              <p>Gặp Tommy Vercetti tại Vice City năm 1986 trong phiên bản kỷ niệm 10 năm dành cho thiết bị di động.</p>
+              <div class="lc-actions game-actions"></div>
+            </div>
+          </div>
+          <div class="lc-inner lc-deck">
+            <h2>Xem trước</h2>
+            <div class="lc-cards" style="--gallery-columns:3">
+              <a href="assets/ios-games/gta-vice-city-screen-1.webp" class="lc-card gallery-card" data-photo aria-label="Phóng to ảnh Moto trong thành phố">
+                <img class="lc-card-art" loading="lazy" decoding="async" src="assets/ios-games/gta-vice-city-screen-1.webp" alt="Moto trong thành phố">
+                <span>Moto trong thành phố</span>
+              </a>
+              <a href="assets/ios-games/gta-vice-city-screen-2.webp" class="lc-card gallery-card" data-photo aria-label="Phóng to ảnh Đại lộ lúc hoàng hôn">
+                <img class="lc-card-art" loading="lazy" decoding="async" src="assets/ios-games/gta-vice-city-screen-2.webp" alt="Đại lộ lúc hoàng hôn">
+                <span>Đại lộ lúc hoàng hôn</span>
+              </a>
+              <a href="assets/ios-games/gta-vice-city-screen-3.webp" class="lc-card gallery-card" data-photo aria-label="Phóng to ảnh Ánh đèn Vice City">
+                <img class="lc-card-art" loading="lazy" decoding="async" src="assets/ios-games/gta-vice-city-screen-3.webp" alt="Ánh đèn Vice City">
+                <span>Ánh đèn Vice City</span>
+              </a>
+            </div>
+          </div>
+        </section>
+        <section class="lc-feature" id="video-gta-vice-city-definitive" aria-label="GTA: Vice City – Definitive Edition">
+          <div class="lc-feature-stage">
+            <div class="lc-feature-track">
+              <div class="lc-feature-media">
+                <div class="lc-feature-footage">
+                  <picture>
+                    <source media="(max-width:767px)" srcset="assets/ios-media/gta-vice-city-definitive-square.webp">
+                      <img loading="lazy" decoding="async" src="assets/ios-media/gta-vice-city-definitive-wide.webp" alt="">
+                    </source>
+                  </picture>
+                  <video muted playsinline loop preload="auto" aria-label="Video GTA: Vice City – Definitive Edition" data-wide="assets/ios-media/gta-vice-city-definitive-wide.mp4" data-square="assets/ios-media/gta-vice-city-definitive-square.mp4" data-mobile-stream="assets/ios-media/gta-vice-city-definitive-square/stream.m3u8"></video>
+                </div>
+                <button class="lc-toggle lc-clip-toggle" type="button" aria-label="Phát video nền">
+                  <span aria-hidden="true"></span>
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="lc-inner lc-feature-info">
+            <img class="lc-brand" loading="lazy" decoding="async" src="assets/ios-hero/vice-city-wordmark.webp" alt="GTA: Vice City – Definitive Edition">
+            <div>
+              <div class="lc-crumbs">
+                <a class="" href="#catalog">Game iOS</a>
+                <span>/</span>GTA: Vice City – Definitive Edition</div>
+              <p>Trở về thập niên 80 cùng Tommy Vercetti giữa những con đường rợp bóng cọ và ánh đèn neon của Vice City.</p>
+              <div class="lc-actions game-actions"></div>
+            </div>
+          </div>
+          <div class="lc-inner lc-deck">
+            <h2>Xem trước</h2>
+            <div class="lc-cards" style="--gallery-columns:3">
+              <a href="assets/ios-games/gta-vice-city-definitive-screen-1.webp" class="lc-card gallery-card" data-photo aria-label="Phóng to ảnh Tommy Vercetti">
+                <img class="lc-card-art" loading="lazy" decoding="async" src="assets/ios-games/gta-vice-city-definitive-screen-1.webp" alt="Tommy Vercetti">
+                <span>Tommy Vercetti</span>
+              </a>
+              <a href="assets/ios-games/gta-vice-city-definitive-screen-2.webp" class="lc-card gallery-card" data-photo aria-label="Phóng to ảnh Những hàng cọ của Vice City">
+                <img class="lc-card-art" loading="lazy" decoding="async" src="assets/ios-games/gta-vice-city-definitive-screen-2.webp" alt="Những hàng cọ của Vice City">
+                <span>Những hàng cọ của Vice City</span>
+              </a>
+              <a href="assets/ios-games/gta-vice-city-definitive-screen-3.webp" class="lc-card gallery-card" data-photo aria-label="Phóng to ảnh Đêm trên Ocean Drive">
+                <img class="lc-card-art" loading="lazy" decoding="async" src="assets/ios-games/gta-vice-city-definitive-screen-3.webp" alt="Đêm trên Ocean Drive">
+                <span>Đêm trên Ocean Drive</span>
+              </a>
+            </div>
+          </div>
+        </section>
+        <section class="lc-feature" id="video-gta-san-andreas" aria-label="Grand Theft Auto: San Andreas · Bản gốc">
+          <div class="lc-feature-stage">
+            <div class="lc-feature-track">
+              <div class="lc-feature-media">
+                <div class="lc-feature-footage">
+                  <picture>
+                    <source media="(max-width:767px)" srcset="assets/ios-media/gta-san-andreas-square.webp">
+                      <img loading="lazy" decoding="async" src="assets/ios-media/gta-san-andreas-wide.webp" alt="">
+                    </source>
+                  </picture>
+                  <video muted playsinline loop preload="auto" aria-label="Video Grand Theft Auto: San Andreas · Bản gốc" data-wide="assets/ios-media/gta-san-andreas-wide.mp4" data-square="assets/ios-media/gta-san-andreas-square.mp4" data-mobile-stream="assets/ios-media/gta-san-andreas-square/stream.m3u8"></video>
+                </div>
+                <button class="lc-toggle lc-clip-toggle" type="button" aria-label="Phát video nền">
+                  <span aria-hidden="true"></span>
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="lc-inner lc-feature-info">
+            <img class="lc-brand" loading="lazy" decoding="async" src="assets/ios-media/gta-san-andreas-logo.webp" alt="Grand Theft Auto: San Andreas · Bản gốc">
+            <div>
+              <div class="lc-crumbs">
+                <a class="" href="#catalog">Game iOS</a>
+                <span>/</span>Grand Theft Auto: San Andreas · Bản gốc</div>
+              <p>Trở về Grove Street và theo chân CJ xuyên qua Los Santos, San Fierro và Las Venturas trong phiên bản di động kinh điển.</p>
+              <div class="lc-actions game-actions"></div>
+            </div>
+          </div>
+          <div class="lc-inner lc-deck">
+            <h2>Xem trước</h2>
+            <div class="lc-cards" style="--gallery-columns:4">
+              <a href="assets/ios-games/gta-san-andreas-screen-1.webp" class="lc-card gallery-card" data-photo aria-label="Phóng to ảnh Những chiếc lowrider">
+                <img class="lc-card-art" loading="lazy" decoding="async" src="assets/ios-games/gta-san-andreas-screen-1.webp" alt="Những chiếc lowrider">
+                <span>Những chiếc lowrider</span>
+              </a>
+              <a href="assets/ios-games/gta-san-andreas-screen-2.webp" class="lc-card gallery-card" data-photo aria-label="Phóng to ảnh Đường phố Los Santos">
+                <img class="lc-card-art" loading="lazy" decoding="async" src="assets/ios-games/gta-san-andreas-screen-2.webp" alt="Đường phố Los Santos">
+                <span>Đường phố Los Santos</span>
+              </a>
+              <a href="assets/ios-games/gta-san-andreas-screen-3.webp" class="lc-card gallery-card" data-photo aria-label="Phóng to ảnh Dọc tuyến đường sắt">
+                <img class="lc-card-art" loading="lazy" decoding="async" src="assets/ios-games/gta-san-andreas-screen-3.webp" alt="Dọc tuyến đường sắt">
+                <span>Dọc tuyến đường sắt</span>
+              </a>
+              <a href="assets/ios-games/gta-san-andreas-screen-4.webp" class="lc-card gallery-card" data-photo aria-label="Phóng to ảnh CJ về lại Grove Street">
+                <img class="lc-card-art" loading="lazy" decoding="async" src="assets/ios-games/gta-san-andreas-screen-4.webp" alt="CJ về lại Grove Street">
+                <span>CJ về lại Grove Street</span>
+              </a>
+            </div>
+          </div>
+        </section>
+        <section class="lc-feature" id="video-san-andreas" aria-label="GTA: San Andreas – Definitive Edition">
+          <div class="lc-feature-stage">
+            <div class="lc-feature-track">
+              <div class="lc-feature-media">
+                <div class="lc-feature-footage">
+                  <picture>
+                    <source media="(max-width:767px)" srcset="assets/ios-media/san-andreas-square.webp">
+                      <img loading="lazy" decoding="async" src="assets/ios-media/san-andreas-wide.webp" alt="">
+                    </source>
+                  </picture>
+                  <video muted playsinline loop preload="auto" aria-label="Video GTA: San Andreas – Definitive Edition" data-wide="assets/ios-media/san-andreas-wide.mp4" data-square="assets/ios-media/san-andreas-square.mp4" data-mobile-stream="assets/ios-media/san-andreas-square/stream.m3u8"></video>
+                </div>
+                <button class="lc-toggle lc-clip-toggle" type="button" aria-label="Phát video nền">
+                  <span aria-hidden="true"></span>
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="lc-inner lc-feature-info">
+            <img class="lc-brand" loading="lazy" decoding="async" src="assets/ios-media/san-andreas-logo.png" alt="GTA: San Andreas – Definitive Edition">
+            <div>
+              <div class="lc-crumbs">
+                <a class="" href="#catalog">Game iOS</a>
+                <span>/</span>GTA: San Andreas – Definitive Edition</div>
+              <p>Trở lại Los Santos cùng CJ. Theo dấu gia đình Johnson qua ba thành phố trong bản Definitive Edition trên iPhone và iPad.</p>
+              <div class="lc-actions game-actions"></div>
+            </div>
+          </div>
+          <div class="lc-inner lc-deck">
+            <h2>Xem trước</h2>
+            <div class="lc-cards" style="--gallery-columns:4">
+              <a href="assets/ios-games/gta-san-andreas-definitive-screen-1.webp" class="lc-card gallery-card" data-photo aria-label="Phóng to ảnh Los Santos từ trên cao">
+                <img class="lc-card-art" loading="lazy" decoding="async" src="assets/ios-games/gta-san-andreas-definitive-screen-1.webp" alt="Los Santos từ trên cao">
+                <span>Los Santos từ trên cao</span>
+              </a>
+              <a href="assets/ios-games/gta-san-andreas-definitive-screen-2.webp" class="lc-card gallery-card" data-photo aria-label="Phóng to ảnh Những con phố lúc hoàng hôn">
+                <img class="lc-card-art" loading="lazy" decoding="async" src="assets/ios-games/gta-san-andreas-definitive-screen-2.webp" alt="Những con phố lúc hoàng hôn">
+                <span>Những con phố lúc hoàng hôn</span>
+              </a>
+              <a href="assets/ios-games/gta-san-andreas-definitive-screen-3.webp" class="lc-card gallery-card" data-photo aria-label="Phóng to ảnh CJ và chiếc lowrider">
+                <img class="lc-card-art" loading="lazy" decoding="async" src="assets/ios-games/gta-san-andreas-definitive-screen-3.webp" alt="CJ và chiếc lowrider">
+                <span>CJ và chiếc lowrider</span>
+              </a>
+              <a href="assets/ios-games/gta-san-andreas-definitive-screen-4.webp" class="lc-card gallery-card" data-photo aria-label="Phóng to ảnh Trên đường làm nhiệm vụ">
+                <img class="lc-card-art" loading="lazy" decoding="async" src="assets/ios-games/gta-san-andreas-definitive-screen-4.webp" alt="Trên đường làm nhiệm vụ">
+                <span>Trên đường làm nhiệm vụ</span>
+              </a>
+            </div>
+          </div>
+        </section>
+        <section class="lc-feature" id="video-gta-iii" aria-label="Grand Theft Auto III · Bản gốc">
+          <div class="lc-feature-stage">
+            <div class="lc-feature-track">
+              <div class="lc-feature-media">
+                <div class="lc-feature-footage">
+                  <picture>
+                    <source media="(max-width:767px)" srcset="assets/ios-media/gta-iii-square.webp">
+                      <img loading="lazy" decoding="async" src="assets/ios-media/gta-iii-wide.webp" alt="">
+                    </source>
+                  </picture>
+                  <video muted playsinline loop preload="auto" aria-label="Video Grand Theft Auto III · Bản gốc" data-wide="assets/ios-media/gta-iii-wide.mp4" data-square="assets/ios-media/gta-iii-square.mp4" data-mobile-stream="assets/ios-media/gta-iii-square/stream.m3u8"></video>
+                </div>
+                <button class="lc-toggle lc-clip-toggle" type="button" aria-label="Phát video nền">
+                  <span aria-hidden="true"></span>
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="lc-inner lc-feature-info">
+            <img class="lc-brand" loading="lazy" decoding="async" src="assets/ios-media/gta-iii-logo.webp" alt="Grand Theft Auto III · Bản gốc">
+            <div>
+              <div class="lc-crumbs">
+                <a class="" href="#catalog">Game iOS</a>
+                <span>/</span>Grand Theft Auto III · Bản gốc</div>
+              <p>Theo chân Claude trên những con phố của Liberty City trong phiên bản kỷ niệm 10 năm của GTA III.</p>
+              <div class="lc-actions game-actions"></div>
+            </div>
+          </div>
+          <div class="lc-inner lc-deck">
+            <h2>Xem trước</h2>
+            <div class="lc-cards" style="--gallery-columns:3">
+              <a href="assets/ios-games/gta-iii-screen-1.webp" class="lc-card gallery-card" data-photo aria-label="Phóng to ảnh Claude tại Liberty City">
+                <img class="lc-card-art" loading="lazy" decoding="async" src="assets/ios-games/gta-iii-screen-1.webp" alt="Claude tại Liberty City">
+                <span>Claude tại Liberty City</span>
+              </a>
+              <a href="assets/ios-games/gta-iii-screen-2.webp" class="lc-card gallery-card" data-photo aria-label="Phóng to ảnh Ánh đèn khu phố">
+                <img class="lc-card-art" loading="lazy" decoding="async" src="assets/ios-games/gta-iii-screen-2.webp" alt="Ánh đèn khu phố">
+                <span>Ánh đèn khu phố</span>
+              </a>
+              <a href="assets/ios-games/gta-iii-screen-3.webp" class="lc-card gallery-card" data-photo aria-label="Phóng to ảnh Trên đường làm nhiệm vụ">
+                <img class="lc-card-art" loading="lazy" decoding="async" src="assets/ios-games/gta-iii-screen-3.webp" alt="Trên đường làm nhiệm vụ">
+                <span>Trên đường làm nhiệm vụ</span>
+              </a>
+            </div>
+          </div>
+        </section>
+        <section class="lc-feature" id="video-gta-iii-definitive" aria-label="GTA III – Definitive Edition">
+          <div class="lc-feature-stage">
+            <div class="lc-feature-track">
+              <div class="lc-feature-media">
+                <div class="lc-feature-footage">
+                  <picture>
+                    <source media="(max-width:767px)" srcset="assets/ios-media/gta-iii-definitive-square.webp">
+                      <img loading="lazy" decoding="async" src="assets/ios-media/gta-iii-definitive-wide.webp" alt="">
+                    </source>
+                  </picture>
+                  <video muted playsinline loop preload="auto" aria-label="Video GTA III – Definitive Edition" data-wide="assets/ios-media/gta-iii-definitive-wide.mp4" data-square="assets/ios-media/gta-iii-definitive-square.mp4" data-mobile-stream="assets/ios-media/gta-iii-definitive-square/stream.m3u8"></video>
+                </div>
+                <button class="lc-toggle lc-clip-toggle" type="button" aria-label="Phát video nền">
+                  <span aria-hidden="true"></span>
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="lc-inner lc-feature-info">
+            <img class="lc-brand" loading="lazy" decoding="async" src="assets/ios-media/gta-iii-definitive-logo.webp" alt="GTA III – Definitive Edition">
+            <div>
+              <div class="lc-crumbs">
+                <a class="" href="#catalog">Game iOS</a>
+                <span>/</span>GTA III – Definitive Edition</div>
+              <p>Khám phá Liberty City cùng Claude trong phiên bản Definitive Edition của Grand Theft Auto III.</p>
+              <div class="lc-actions game-actions"></div>
+            </div>
+          </div>
+          <div class="lc-inner lc-deck">
+            <h2>Xem trước</h2>
+            <div class="lc-cards" style="--gallery-columns:2">
+              <a href="assets/ios-games/gta-iii-definitive-screen-1.webp" class="lc-card gallery-card" data-photo aria-label="Phóng to ảnh Những con phố Liberty City">
+                <img class="lc-card-art" loading="lazy" decoding="async" src="assets/ios-games/gta-iii-definitive-screen-1.webp" alt="Những con phố Liberty City">
+                <span>Những con phố Liberty City</span>
+              </a>
+              <a href="assets/ios-games/gta-iii-definitive-screen-2.webp" class="lc-card gallery-card" data-photo aria-label="Phóng to ảnh Claude lúc xế chiều">
+                <img class="lc-card-art" loading="lazy" decoding="async" src="assets/ios-games/gta-iii-definitive-screen-2.webp" alt="Claude lúc xế chiều">
+                <span>Claude lúc xế chiều</span>
+              </a>
+            </div>
+          </div>
+        </section>
+        <section class="lc-feature" id="video-gta-liberty-city-stories" aria-label="GTA: Liberty City Stories">
+          <div class="lc-feature-stage">
+            <div class="lc-feature-track">
+              <div class="lc-feature-media">
+                <div class="lc-feature-footage">
+                  <picture>
+                    <source media="(max-width:767px)" srcset="assets/ios-media/gta-liberty-city-stories-square.webp">
+                      <img loading="lazy" decoding="async" src="assets/ios-media/gta-liberty-city-stories-wide.webp" alt="">
+                    </source>
+                  </picture>
+                  <video muted playsinline loop preload="auto" aria-label="Video GTA: Liberty City Stories" data-wide="assets/ios-media/gta-liberty-city-stories-wide.mp4" data-square="assets/ios-media/gta-liberty-city-stories-square.mp4" data-mobile-stream="assets/ios-media/gta-liberty-city-stories-square/stream.m3u8"></video>
+                </div>
+                <button class="lc-toggle lc-clip-toggle" type="button" aria-label="Phát video nền">
+                  <span aria-hidden="true"></span>
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="lc-inner lc-feature-info">
+            <img class="lc-brand" loading="lazy" decoding="async" src="assets/ios-media/gta-liberty-city-stories-logo.webp" alt="GTA: Liberty City Stories">
+            <div>
+              <div class="lc-crumbs">
+                <a class="" href="#catalog">Game iOS</a>
+                <span>/</span>GTA: Liberty City Stories</div>
+              <p>Trở lại Liberty City năm 1998 cùng Toni Cipriani trước những sự kiện của GTA III.</p>
+              <div class="lc-actions game-actions"></div>
+            </div>
+          </div>
+          <div class="lc-inner lc-deck">
+            <h2>Xem trước</h2>
+            <div class="lc-cards" style="--gallery-columns:3">
+              <a href="assets/ios-games/gta-liberty-city-stories-screen-1.webp" class="lc-card gallery-card" data-photo aria-label="Phóng to ảnh Tay lái trên đường phố">
+                <img class="lc-card-art" loading="lazy" decoding="async" src="assets/ios-games/gta-liberty-city-stories-screen-1.webp" alt="Tay lái trên đường phố">
+                <span>Tay lái trên đường phố</span>
+              </a>
+              <a href="assets/ios-games/gta-liberty-city-stories-screen-2.webp" class="lc-card gallery-card" data-photo aria-label="Phóng to ảnh Toni Cipriani">
+                <img class="lc-card-art" loading="lazy" decoding="async" src="assets/ios-games/gta-liberty-city-stories-screen-2.webp" alt="Toni Cipriani">
+                <span>Toni Cipriani</span>
+              </a>
+              <a href="assets/ios-games/gta-liberty-city-stories-screen-3.webp" class="lc-card gallery-card" data-photo aria-label="Phóng to ảnh Trở lại Liberty City">
+                <img class="lc-card-art" loading="lazy" decoding="async" src="assets/ios-games/gta-liberty-city-stories-screen-3.webp" alt="Trở lại Liberty City">
+                <span>Trở lại Liberty City</span>
+              </a>
+            </div>
+          </div>
+        </section>
+        <section class="lc-feature" id="video-gta-chinatown-wars" aria-label="GTA: Chinatown Wars">
+          <div class="lc-feature-stage">
+            <div class="lc-feature-track">
+              <div class="lc-feature-media">
+                <div class="lc-feature-footage">
+                  <picture>
+                    <source media="(max-width:767px)" srcset="assets/ios-media/gta-chinatown-wars-square.webp">
+                      <img loading="lazy" decoding="async" src="assets/ios-media/gta-chinatown-wars-wide.webp" alt="">
+                    </source>
+                  </picture>
+                  <video muted playsinline loop preload="auto" aria-label="Video GTA: Chinatown Wars" data-wide="assets/ios-media/gta-chinatown-wars-wide.mp4" data-square="assets/ios-media/gta-chinatown-wars-square.mp4" data-mobile-stream="assets/ios-media/gta-chinatown-wars-square/stream.m3u8"></video>
+                </div>
+                <button class="lc-toggle lc-clip-toggle" type="button" aria-label="Phát video nền">
+                  <span aria-hidden="true"></span>
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="lc-inner lc-feature-info">
+            <img class="lc-brand" loading="lazy" decoding="async" src="assets/ios-media/gta-chinatown-wars-logo.webp" alt="GTA: Chinatown Wars">
+            <div>
+              <div class="lc-crumbs">
+                <a class="" href="#catalog">Game iOS</a>
+                <span>/</span>GTA: Chinatown Wars</div>
+              <p>Theo chân Huang Lee qua Liberty City trong một câu chuyện kể theo góc nhìn từ trên cao.</p>
+              <div class="lc-actions game-actions"></div>
+            </div>
+          </div>
+          <div class="lc-inner lc-deck">
+            <h2>Xem trước</h2>
+            <div class="lc-cards" style="--gallery-columns:3">
+              <a href="assets/ios-games/gta-chinatown-wars-screen-1.webp" class="lc-card gallery-card" data-photo aria-label="Phóng to ảnh Đường phố nhìn từ trên cao">
+                <img class="lc-card-art" loading="lazy" decoding="async" src="assets/ios-games/gta-chinatown-wars-screen-1.webp" alt="Đường phố nhìn từ trên cao">
+                <span>Đường phố nhìn từ trên cao</span>
+              </a>
+              <a href="assets/ios-games/gta-chinatown-wars-screen-2.webp" class="lc-card gallery-card" data-photo aria-label="Phóng to ảnh Cuộc rượt đuổi">
+                <img class="lc-card-art" loading="lazy" decoding="async" src="assets/ios-games/gta-chinatown-wars-screen-2.webp" alt="Cuộc rượt đuổi">
+                <span>Cuộc rượt đuổi</span>
+              </a>
+              <a href="assets/ios-games/gta-chinatown-wars-screen-3.webp" class="lc-card gallery-card" data-photo aria-label="Phóng to ảnh Câu chuyện của Huang Lee">
+                <img class="lc-card-art" loading="lazy" decoding="async" src="assets/ios-games/gta-chinatown-wars-screen-3.webp" alt="Câu chuyện của Huang Lee">
+                <span>Câu chuyện của Huang Lee</span>
+              </a>
+            </div>
+          </div>
+        </section>
+        <section class="lc-library" id="library">
+          <div class="lc-reels" aria-hidden="true">
+            <div class="lc-reel-track">
+              <img loading="lazy" decoding="async" src="assets/ios-covers/minecraft.webp" width="400" height="500" alt="">
+              <img loading="lazy" decoding="async" src="assets/ios-covers/gta-iii.webp" width="400" height="500" alt="">
+              <img loading="lazy" decoding="async" src="assets/ios-covers/red-dead-redemption.webp" width="400" height="500" alt="">
+              <img loading="lazy" decoding="async" src="assets/ios-covers/gta-san-andreas-definitive.webp" width="400" height="500" alt="">
+              <img loading="lazy" decoding="async" src="assets/ios-covers/gta-liberty-city-stories.webp" width="400" height="500" alt="">
+              <img loading="lazy" decoding="async" src="assets/ios-covers/gta-chinatown-wars.webp" width="400" height="500" alt="">
+              <img loading="lazy" decoding="async" src="assets/ios-covers/gta-vice-city.webp" width="400" height="500" alt="">
+              <img loading="lazy" decoding="async" src="assets/ios-covers/gta-san-andreas.webp" width="400" height="500" alt="">
+              <img loading="lazy" decoding="async" src="assets/ios-covers/gta-iii-definitive.webp" width="400" height="500" alt="">
+              <img loading="lazy" decoding="async" src="assets/ios-covers/gta-vice-city-definitive.webp" width="400" height="500" alt="">
+              <img loading="lazy" decoding="async" src="assets/ios-covers/minecraft.webp" width="400" height="500" alt="">
+              <img loading="lazy" decoding="async" src="assets/ios-covers/gta-iii.webp" width="400" height="500" alt="">
+              <img loading="lazy" decoding="async" src="assets/ios-covers/red-dead-redemption.webp" width="400" height="500" alt="">
+              <img loading="lazy" decoding="async" src="assets/ios-covers/gta-san-andreas-definitive.webp" width="400" height="500" alt="">
+              <img loading="lazy" decoding="async" src="assets/ios-covers/gta-liberty-city-stories.webp" width="400" height="500" alt="">
+              <img loading="lazy" decoding="async" src="assets/ios-covers/gta-chinatown-wars.webp" width="400" height="500" alt="">
+              <img loading="lazy" decoding="async" src="assets/ios-covers/gta-vice-city.webp" width="400" height="500" alt="">
+              <img loading="lazy" decoding="async" src="assets/ios-covers/gta-san-andreas.webp" width="400" height="500" alt="">
+              <img loading="lazy" decoding="async" src="assets/ios-covers/gta-iii-definitive.webp" width="400" height="500" alt="">
+              <img loading="lazy" decoding="async" src="assets/ios-covers/gta-vice-city-definitive.webp" width="400" height="500" alt="">
+            </div>
+            <div class="lc-reel-track">
+              <img loading="lazy" decoding="async" src="assets/ios-covers/gta-liberty-city-stories.webp" width="400" height="500" alt="">
+              <img loading="lazy" decoding="async" src="assets/ios-covers/gta-chinatown-wars.webp" width="400" height="500" alt="">
+              <img loading="lazy" decoding="async" src="assets/ios-covers/gta-vice-city.webp" width="400" height="500" alt="">
+              <img loading="lazy" decoding="async" src="assets/ios-covers/gta-san-andreas.webp" width="400" height="500" alt="">
+              <img loading="lazy" decoding="async" src="assets/ios-covers/gta-iii-definitive.webp" width="400" height="500" alt="">
+              <img loading="lazy" decoding="async" src="assets/ios-covers/gta-vice-city-definitive.webp" width="400" height="500" alt="">
+              <img loading="lazy" decoding="async" src="assets/ios-covers/minecraft.webp" width="400" height="500" alt="">
+              <img loading="lazy" decoding="async" src="assets/ios-covers/gta-iii.webp" width="400" height="500" alt="">
+              <img loading="lazy" decoding="async" src="assets/ios-covers/red-dead-redemption.webp" width="400" height="500" alt="">
+              <img loading="lazy" decoding="async" src="assets/ios-covers/gta-san-andreas-definitive.webp" width="400" height="500" alt="">
+              <img loading="lazy" decoding="async" src="assets/ios-covers/gta-liberty-city-stories.webp" width="400" height="500" alt="">
+              <img loading="lazy" decoding="async" src="assets/ios-covers/gta-chinatown-wars.webp" width="400" height="500" alt="">
+              <img loading="lazy" decoding="async" src="assets/ios-covers/gta-vice-city.webp" width="400" height="500" alt="">
+              <img loading="lazy" decoding="async" src="assets/ios-covers/gta-san-andreas.webp" width="400" height="500" alt="">
+              <img loading="lazy" decoding="async" src="assets/ios-covers/gta-iii-definitive.webp" width="400" height="500" alt="">
+              <img loading="lazy" decoding="async" src="assets/ios-covers/gta-vice-city-definitive.webp" width="400" height="500" alt="">
+              <img loading="lazy" decoding="async" src="assets/ios-covers/minecraft.webp" width="400" height="500" alt="">
+              <img loading="lazy" decoding="async" src="assets/ios-covers/gta-iii.webp" width="400" height="500" alt="">
+              <img loading="lazy" decoding="async" src="assets/ios-covers/red-dead-redemption.webp" width="400" height="500" alt="">
+              <img loading="lazy" decoding="async" src="assets/ios-covers/gta-san-andreas-definitive.webp" width="400" height="500" alt="">
+            </div>
+          </div>
+          <button type="button" class="lc-toggle lc-reel-toggle" aria-label="Tạm dừng chuyển động">Ⅱ</button>
+          <div class="lc-inner lc-heading lc-library-copy">
+            <div>
+              <h2>Thư viện game iOS</h2>
+              <p>Xem demo Minecraft, Red Dead Redemption, Grand Theft Auto và các game khác dành cho iPhone, iPad.</p>
+            </div>
+            <a class="lc-btn lc-primary" href="#catalog">Xem toàn bộ</a>
+          </div>
+        </section>
+        <section id="catalog" class="lc-inner lc-store ios-catalog shop-catalog" hidden>
+          <h2>Thư viện game iOS</h2>
+          <nav class="catalog-stores" aria-label="Tra giá game">
+            <a href="#catalog" aria-current="page">Tất cả</a>
+          </nav>
+          <div class="catalog-filter" hidden>
+            <p aria-live="polite"></p>
+            <button type="button">Xem tất cả</button>
+          </div>
+          <section id="shop-bundles" aria-labelledby="shop-bundles-title" hidden>
+            <h3 id="shop-bundles-title">Gói</h3>
+            <div class="shop-bundle-list"></div>
+          </section>
+          <h3 id="shop-games-title" hidden>Trò chơi</h3>
+          <div class="catalog-grid" id="games-grid"></div>
+        </section>
+        <section id="support" class="lc-support" aria-label="Hỗ trợ game">
+          <h2>Hỗ trợ game</h2>
+          <p>Liên hệ qua Zalo hoặc Gmail để được hỗ trợ về game.</p>
+          <div class="support-actions">
+            <a class="lc-btn lc-primary" href="https://zalo.me/0369587039">Zalo</a>
+            <a class="lc-btn lc-primary" id="gmail-contact" href="googlegmail:///co?to=norely%40huuanh.shop">Gmail</a>
+          </div>
+        </section>
+      </div>
+      <section id="bundle-page" aria-labelledby="bundle-title" hidden>
+        <div class="bundle-toolbar">
+          <a class="bundle-round" href="#catalog" aria-label="Quay lại thư viện game">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5-7 7 7 7"/></svg>
+          </a>
+          <button class="bundle-round" type="button" id="share-bundle" aria-label="Chia sẻ gói">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m-4 4 4-4 4 4M6 10H4v10h16V10h-2"/></svg>
+          </button>
+        </div>
+        <div class="bundle-share-result" role="status"></div>
+        <div id="bundle-content"></div>
+      </section>
+    </main>
+    <footer class="site-footer" id="chan-trang">
+      <label class="store-locale">
+        <svg aria-hidden="true">
+          <use href="#globe-icon"></use>
+        </svg>
+        <select id="site-language" aria-label="Chọn ngôn ngữ">
+          <option value="vi" lang="vi" translate="no">Tiếng Việt</option>
+          <option value="en" lang="en" translate="no">English</option>
+        </select>
+        <svg aria-hidden="true"><use href="#chevron-icon"></use></svg>
+      </label>
+      <nav class="footer-main" aria-label="Danh mục">
+        <a class="" href="#catalog">Thư viện game</a>
+        <a class="" href="#video-minecraft">Minecraft</a>
+        <a class="" href="#video-red-dead-redemption">Red Dead</a>
+        <a class="" href="#video-gta-vice-city">Grand Theft Auto</a>
+      </nav>
+      <nav class="socials" aria-label="Kênh video chính thức">
+        <a href="https://www.youtube.com/minecraft" aria-label="YouTube Minecraft">
+          <img src="assets/youtube.svg" alt="">
+          <span>Minecraft</span>
+        </a>
+        <a href="https://www.youtube.com/rockstargames" aria-label="YouTube Rockstar Games">
+          <img src="assets/youtube.svg" alt="">
+          <span>Rockstar Games</span>
+        </a>
+      </nav>
+      <nav class="footer-legal" aria-label="Hỗ trợ và thông tin">
+        <a class="" href="https://www.minecraft.net/en-us">Mojang Studios</a>
+        <a class="" href="https://www.rockstargames.com/">Rockstar Games</a>
+        <a class="" href="#support">Thông tin liên hệ</a>
+      </nav>
+      <div class="footer-base">
+        <span>Game iOS</span>
+        <span>iPhone · iPad</span>
+      </div>
+    </footer>
+    <dialog class="demo-dialog" aria-labelledby="demo-title">
+      <header>
+        <h2 id="demo-title"></h2>
+        <form method="dialog"><button aria-label="Đóng demo">×</button></form>
+      </header>
+      <div class="demo-stage"></div>
+      <div class="demo-links">
+        <span></span>
+        <a href="https://taphoaid.net"></a>
+      </div>
+    </dialog>
+    <dialog class="photo-dialog" aria-label="Ảnh trong game">
+      <form method="dialog">
+        <button type="submit" aria-label="Đóng ảnh">×</button>
+      </form>
+      <img alt="">
+      <p></p>
+    </dialog>
+  </body>
+</html>

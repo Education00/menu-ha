@@ -1,0 +1,7 @@
+{
+  "name":"ios-game-library",
+  "private":true,
+  "type":"module",
+  "scripts":{"build":"vite build && mkdir -p build/.openai && cp .openai/hosting.json build/.openai/hosting.json","dev":"vite"},
+  "devDependencies":{"@cloudflare/vite-plugin":"1.37.1","vite":"8.0.13","wrangler":"4.92.0"}
+}

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <script src="/admin-location.js"></script>
+  <meta name="robots" content="noindex">
+  <title>Quản trị sản phẩm · ha</title>
+  <link rel="stylesheet" href="/admin.css">
+  <script src="/admin.js" defer></script>
+</head>
+<body>
+  <header><form method="post" action="/api/admin/logout" id="logout"><button>Đăng xuất</button></form></header>
+  <main>
+    <h1>Quản trị sản phẩm</h1>
+    <p role="status" id="status">Đang kiểm tra đăng nhập…</p>
+    <a class="button" id="login" href="/?admin" target="_top" hidden>Đăng nhập quản trị</a>
+    <form id="config" hidden>
+      <h2>Kết nối Tạp Hóa ID</h2>
+      <label for="key">API key của web mẹ</label>
+      <input type="password" id="key" maxlength="2048" autocomplete="off" required>
+      <button type="submit">Kiểm tra và lưu</button>
+    </form>
+    <section id="products" hidden>
+      <h2>Sản phẩm từ web mẹ</h2>
+      <button type="button" id="refresh">Tải danh sách</button>
+      <ul id="list"></ul>
+    </section>
+    <button id="retry" hidden>Thử lại</button>
+  </main>
+</body>
+</html>
